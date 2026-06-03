@@ -1,0 +1,383 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ For Bhumika ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+height:100vh;
+}
+
+/* Floating Hearts */
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+/* Envelope */
+#envelopeContainer{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+.envelope{
+position:relative;
+width:320px;
+height:220px;
+background:#ffc0cb;
+cursor:pointer;
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:110px solid #ff4d6d;
+transform-origin:top;
+transition:1.2s;
+}
+
+.letter{
+position:absolute;
+width:90%;
+height:85%;
+background:white;
+left:5%;
+top:10%;
+border-radius:10px;
+padding:20px;
+text-align:center;
+transition:1.2s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+transform:translateY(-130px);
+}
+
+/* Music Button */
+#musicBtn{
+position:fixed;
+top:15px;
+right:15px;
+background:#ff4d6d;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:30px;
+cursor:pointer;
+z-index:1000;
+}
+
+/* Pages */
+.page{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:750px;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+z-index:5;
+}
+
+.page.active{
+display:block;
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:15px;
+}
+
+p{
+line-height:1.8;
+font-size:18px;
+color:#444;
+}
+
+.nextBtn{
+margin-top:20px;
+padding:12px 25px;
+background:#ff4d6d;
+border:none;
+color:white;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<button id="musicBtn">🎵 Play Music</button>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts"></div>
+
+<!-- Envelope -->
+<div id="envelopeContainer">
+<div class="envelope" onclick="openLetter()">
+<div class="flap"></div>
+
+<div class="letter">
+<h2>💌 Bhumika Ke Liye</h2>
+<br>
+<p>Click Karke Kholiye ❤️</p>
+</div>
+
+</div>
+</div>
+
+<div id="mainContent">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+<h1>😔 Sorry Bhumika</h1>
+
+<p>
+
+Bhumika,
+
+Main jaanta hoon ki maine galtiyan ki hain.
+Shayad meri kuch baaton ne tumhe hurt kiya,
+aur us baat ka mujhe sach mein bahut afsos hai.
+
+Main kabhi bhi tumhe dukh dena nahi chahta tha.
+
+Aaj bhi jab main piche mudkar dekhta hoon,
+toh sirf yahi sochta hoon ki kaash
+main sab kuch theek kar pata.
+
+Please mujhe maaf kar dena agar ho sake.
+
+❤️
+
+</p>
+
+<button class="nextBtn" onclick="nextPage(2)">
+Next ❤️
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+<h1>👨‍👩‍👧 Family Ke Liye</h1>
+
+<p>
+
+Main tumhare family ki bahut respect karta hoon.
+
+Family hum sabke liye sabse important hoti hai.
+
+Agar meri wajah se kabhi kisi ko bura laga ho,
+toh main uske liye bhi dil se sorry bolta hoon.
+
+Meri dua hai ki tum aur tumhari family
+hamesha khush rahe aur muskuraati rahe.
+
+❤️
+
+</p>
+
+<button class="nextBtn" onclick="nextPage(3)">
+Next ❤️
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+<h1>❤️ Come Back Bhumika ❤️</h1>
+
+<p>
+
+Bhumika,
+
+Is duniya mein love karne ke liye
+hundreds of things hain...
+
+Lekin maine sirf tumhe choose kiya hai.
+
+Main perfect nahi hoon.
+
+Maine galtiyan ki hain.
+
+Lekin mera pyaar kabhi fake nahi tha.
+
+Aaj bhi tumhari yaadein mere saath hain.
+
+Tumhari smile,
+tumhari baatein,
+tumhari care...
+
+Sab kuch yaad aata hai.
+
+Agar tumhare dil mein mere liye
+thodi si bhi jagah bachi ho,
+
+Toh ek baar phir se
+meri life mein aa jao.
+
+Come Back Bhumika ❤️
+
+Main aaj bhi tumhara intezaar kar raha hoon.
+
+Aur shayad karta rahunga.
+
+Kyuki mere liye
+duniya ki sabse khoobsurat choice
+aaj bhi sirf tum ho.
+
+❤️❤️❤️
+
+</p>
+
+<br>
+
+<p>
+📸 Instagram : @your_instagram_username
+</p>
+
+<button class="nextBtn"
+onclick="alert('❤️ I Love You Bhumika ❤️')">
+The End ❤️
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* Envelope Open */
+
+function openLetter(){
+
+const envelope=document.querySelector(".envelope");
+
+envelope.classList.add("open");
+
+setTimeout(()=>{
+document.getElementById("envelopeContainer").style.display="none";
+},1800);
+
+}
+
+/* Page Change */
+
+function nextPage(page){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document
+.getElementById("page"+page)
+.classList.add("active");
+
+}
+
+/* Floating Hearts */
+
+const heartsContainer=document.querySelector(".hearts");
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+heart.style.animationDuration=
+(5+Math.random()*5)+"s";
+
+heartsContainer.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,300);
+
+/* Music */
+
+const music=document.getElementById("bgMusic");
+const btn=document.getElementById("musicBtn");
+
+btn.addEventListener("click",()=>{
+music.play();
+btn.style.display="none";
+});
+
+</script>
+
+</body>
+</html>
+```
